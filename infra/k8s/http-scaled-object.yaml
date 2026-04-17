@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: harmonious-mahesh-4a88a36485-scaler
+  namespace: apps-release
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /us-west-1-backstractelb-30e422-coll-f3c15d7c4c7f48e89a0134bf082a339f/ # e.g. /infallible-naveen-... harmonious-mahesh-4a88a36485/
+  scaleTargetRef:
+    name: harmonious-mahesh-4a88a36485-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: harmonious-mahesh-4a88a36485-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 1800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m
